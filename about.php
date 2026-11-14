@@ -1,5 +1,5 @@
 <?php
-$page_title = "About Our IT & Software Company in Dubai UAE";
+$page_title = "About Our IT & Software Company in Dubai UAE | Septix";
 $page_desc = "Discover Septix Technologies: trusted enterprise software, custom ERP, mobile app, and AI development company in Dubai, UAE.";
 $current_page = "about";
 require_once __DIR__ . '/includes/header.php';
@@ -65,7 +65,7 @@ require_once __DIR__ . '/includes/header.php';
 <!-- Vision & Mission Cards -->
 <section class="section-padding" style="background: rgba(255, 255, 255, 0.6); border-top: 1px solid var(--clr-border);">
     <div class="container">
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 32px;">
+        <div class="vision-mission-grid">
             <div style="background: #ffffff; border: 1px solid var(--clr-border); box-shadow: var(--shadow-card); border-radius: var(--radius-xl); padding: 40px;">
                 <div style="width: 52px; height: 52px; border-radius: var(--radius-md); background: rgba(61, 193, 208, 0.15); color: var(--clr-brand-dark); display: flex; align-items: center; justify-content: center; font-size: 1.35rem; margin-bottom: 20px;">
                     <i class="fa-solid fa-eye"></i>

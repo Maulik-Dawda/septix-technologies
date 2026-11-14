@@ -1,5 +1,5 @@
 <?php
-$page_title = "IT Solutions & Software Company Dubai UAE";
+$page_title = "IT Solutions & Software Company in Dubai UAE | Septix";
 $page_desc = "Septix Technologies is an enterprise IT firm in Dubai, UAE. We build custom ERPs, mobile apps, web platforms, and AI engines.";
 $current_page = "home";
 require_once __DIR__ . '/includes/header.php';
@@ -118,7 +118,7 @@ require_once __DIR__ . '/includes/header.php';
                 </div>
             </div>
 
-            <div class="hubs-grid" style="grid-template-columns: 1fr 1fr; gap: 16px;">
+            <div class="hubs-grid">
                 <div class="hub-card" style="padding: 20px;">
                     <div style="width: 44px; height: 44px; border-radius: 10px; background: rgba(61, 193, 208, 0.15); color: var(--clr-brand-dark); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0;">
                         <i class="fa-solid fa-clock"></i>
@@ -396,7 +396,7 @@ require_once __DIR__ . '/includes/header.php';
                 </p>
             </div>
 
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 24px; margin-bottom: 40px;">
+            <div class="seo-authority-grid">
                 <div style="background: #f8fafc; border: 1px solid var(--clr-border); border-radius: var(--radius-lg); padding: 28px;">
                     <div style="width: 48px; height: 48px; border-radius: 12px; background: rgba(61, 193, 208, 0.15); color: var(--clr-brand-dark); display: flex; align-items: center; justify-content: center; font-size: 1.3rem; margin-bottom: 18px;">
                         <i class="fa-solid fa-laptop-code"></i>

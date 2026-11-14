@@ -1,5 +1,5 @@
 <?php
-$page_title = "Top Website Development Company Dubai UAE";
+$page_title = "Top Website Development Company in Dubai UAE | Septix";
 $page_desc = "Top website development in Dubai, UAE: high-speed enterprise portals, headless e-commerce, and bilingual Arabic/English web apps.";
 $current_page = "services";
 require_once __DIR__ . '/../includes/config.php';

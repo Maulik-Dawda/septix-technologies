@@ -47,13 +47,18 @@ if (!defined('SITE_NAME')) {
     if (!defined('DB_USER')) define('DB_USER', getenv('DB_USER') !== false ? getenv('DB_USER') : 'root');
     if (!defined('DB_PASS')) define('DB_PASS', getenv('DB_PASS') !== false ? getenv('DB_PASS') : '');
 
-    // SMTP Email Configuration for OTP & Notifications
-    if (!defined('SMTP_HOST')) define('SMTP_HOST', getenv('SMTP_HOST') !== false ? getenv('SMTP_HOST') : 'smtp.gmail.com');
-    if (!defined('SMTP_PORT')) define('SMTP_PORT', getenv('SMTP_PORT') !== false ? getenv('SMTP_PORT') : 587);
-    if (!defined('SMTP_USER')) define('SMTP_USER', getenv('SMTP_USER') !== false ? getenv('SMTP_USER') : 'noreply@septixtechnologies.com');
+    // SMTP Email Configuration for OTP & Inquiries
+    if (!defined('SMTP_HOST')) define('SMTP_HOST', getenv('SMTP_HOST') !== false ? getenv('SMTP_HOST') : 'smtp.hostinger.com');
+    if (!defined('SMTP_PORT')) define('SMTP_PORT', getenv('SMTP_PORT') !== false ? getenv('SMTP_PORT') : 465);
+    if (!defined('SMTP_USER')) define('SMTP_USER', getenv('SMTP_USER') !== false ? getenv('SMTP_USER') : 'sales@septixtechnologies.com');
     if (!defined('SMTP_PASS')) define('SMTP_PASS', getenv('SMTP_PASS') !== false ? getenv('SMTP_PASS') : '');
-    if (!defined('SMTP_FROM')) define('SMTP_FROM', getenv('SMTP_FROM') !== false ? getenv('SMTP_FROM') : 'info@septixtechnologies.com');
-    if (!defined('SMTP_FROM_NAME')) define('SMTP_FROM_NAME', getenv('SMTP_FROM_NAME') !== false ? getenv('SMTP_FROM_NAME') : 'Septix Technologies Security');
+    if (!defined('SMTP_FROM')) define('SMTP_FROM', getenv('SMTP_FROM') !== false ? getenv('SMTP_FROM') : 'sales@septixtechnologies.com');
+    if (!defined('SMTP_FROM_NAME')) define('SMTP_FROM_NAME', getenv('SMTP_FROM_NAME') !== false ? getenv('SMTP_FROM_NAME') : 'Septix Technologies Sales');
+
+    // Sales Notification Recipient (New Inquiries & Quote Requests)
+    if (!defined('SALES_NOTIFY_EMAIL')) define('SALES_NOTIFY_EMAIL', getenv('SALES_NOTIFY_EMAIL') !== false ? getenv('SALES_NOTIFY_EMAIL') : 'maulik@septixtechnologies.com');
+    if (!defined('SALES_FROM_EMAIL')) define('SALES_FROM_EMAIL', getenv('SALES_FROM_EMAIL') !== false ? getenv('SALES_FROM_EMAIL') : 'sales@septixtechnologies.com');
+    if (!defined('SALES_FROM_NAME')) define('SALES_FROM_NAME', getenv('SALES_FROM_NAME') !== false ? getenv('SALES_FROM_NAME') : 'Septix Technologies Sales');
 }
 
 /**

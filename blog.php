@@ -1,6 +1,6 @@
 <?php
-$page_title = "Insights & Technology Blog - Septix Technologies";
-$page_desc = "Explore expert articles, technical guides, and industry insights on Custom ERPs, Mobile Architecture, AI/ML Engines, and Cybersecurity.";
+$page_title = "Technology Insights & Software Blog | Septix Technologies";
+$page_desc = "Explore expert tech insights on Custom ERPs, mobile architecture, AI solutions, and enterprise software engineering in UAE.";
 $current_page = "blog";
 
 require_once __DIR__ . '/includes/header.php';
@@ -101,7 +101,7 @@ $categories = $catStmt->fetchAll(PDO::FETCH_COLUMN);
 <section class="section-padding" style="padding-top: 20px;">
     <div class="container">
         <?php if (count($blogs) > 0): ?>
-            <div class="portfolio-grid" style="grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 30px;">
+            <div class="blog-grid">
                 <?php foreach ($blogs as $post): 
                     $postUrl = $base_url . '/blog/' . htmlspecialchars($post['slug']);
                     $formattedDate = date('M d, Y', strtotime($post['created_at']));

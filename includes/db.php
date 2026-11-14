@@ -113,6 +113,19 @@ function init_db_schema($pdo, $isSqlite = false) {
         success TINYINT(1) DEFAULT 0
     );");
 
+    // 5. Inquiries & Quote Requests Table
+    $pdo->exec("CREATE TABLE IF NOT EXISTS inquiries (
+        id {$autoInc},
+        name VARCHAR(150) NOT NULL,
+        email VARCHAR(150) NOT NULL,
+        phone VARCHAR(50) DEFAULT NULL,
+        company VARCHAR(150) DEFAULT NULL,
+        service VARCHAR(100) NOT NULL,
+        message {$textType} NOT NULL,
+        status VARCHAR(30) DEFAULT 'new',
+        created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+    );");
+
     // Seed default Superadmin if no users exist
     $checkUser = $pdo->query("SELECT COUNT(*) FROM admin_users")->fetchColumn();
     if ($checkUser == 0) {

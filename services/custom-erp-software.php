@@ -1,5 +1,5 @@
 <?php
-$page_title = "Custom ERP Software Solutions Company Dubai UAE";
+$page_title = "Custom ERP Software Solutions in Dubai UAE | Septix Tech";
 $page_desc = "Tailor-made ERP systems in Dubai, UAE: FTA VAT compliance, inventory control, automated HRMS payroll, and supply chain software.";
 $current_page = "services";
 require_once __DIR__ . '/../includes/config.php';

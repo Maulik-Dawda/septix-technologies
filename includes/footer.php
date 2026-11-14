@@ -50,7 +50,7 @@ $base_url = get_base_url();
 
                 <!-- Regional & Global Reach Info -->
                 <div>
-                    <h4 class="footer-title">UAE Corporate Headquarters</h4>
+                    <h4 class="footer-title">UAE Corporate Office</h4>
                     <div class="footer-contact-block">
                         <a href="<?php echo HQ_MAPS_URL; ?>" target="_blank" rel="noopener noreferrer" class="footer-contact-row" title="Open Google Maps Location directly">
                             <span class="footer-icon-box"><i class="fa-solid fa-location-dot"></i></span>

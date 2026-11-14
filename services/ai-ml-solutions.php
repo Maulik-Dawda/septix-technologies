@@ -1,5 +1,5 @@
 <?php
-$page_title = "AI & Machine Learning Solutions Dubai UAE";
+$page_title = "Enterprise AI & Machine Learning Solutions in Dubai UAE";
 $page_desc = "Enterprise AI & Machine Learning in Dubai, UAE: custom LLMs, bilingual Arabic chatbots, predictive models, and automation.";
 $current_page = "services";
 require_once __DIR__ . '/../includes/config.php';

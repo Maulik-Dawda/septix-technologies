@@ -173,13 +173,28 @@ $page_og_image = isset($page_image) ? (strpos($page_image, 'http') === 0 ? $page
                 <img src="<?php echo $base_url; ?>/assets/images/logo.png" alt="Septix Technologies Logo" width="180" height="50" style="height: 50px; width: auto; object-fit: contain;">
             </a>
 
-            <!-- Mobile Drawer Toggle Button -->
-            <button class="mobile-toggle" aria-label="Toggle Navigation Menu">
-                <i class="fa-solid fa-bars"></i>
-            </button>
+            <!-- Mobile Action Row (Phone icon + Hamburger) -->
+            <div class="mobile-header-actions">
+                <a href="tel:<?php echo CONTACT_PHONE_RAW; ?>" class="mobile-call-btn" title="Call directly" aria-label="Call Septix Technologies">
+                    <i class="fa-solid fa-phone"></i>
+                </a>
+                <button type="button" class="mobile-toggle" id="mobileMenuToggle" aria-label="Toggle Navigation Menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
 
-            <!-- Navigation Links -->
-            <nav class="nav-menu">
+            <!-- Slide-out Navigation Drawer -->
+            <nav class="nav-menu" id="navMenu">
+                <!-- Mobile Drawer Header -->
+                <div class="nav-drawer-header">
+                    <a href="<?php echo $base_url; ?>/index" aria-label="Septix Technologies Home">
+                        <img src="<?php echo $base_url; ?>/assets/images/logo.png" alt="Septix Technologies" width="150" height="42" style="height: 42px; width: auto; object-fit: contain;">
+                    </a>
+                    <button type="button" class="nav-close-btn" id="navCloseBtn" aria-label="Close Navigation Menu">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+
                 <ul class="nav-links">
                     <li class="nav-item">
                         <a href="<?php echo $base_url; ?>/index" class="nav-link <?php echo is_active('home', $current_page); ?>">Home</a>
@@ -188,17 +203,22 @@ $page_og_image = isset($page_image) ? (strpos($page_image, 'http') === 0 ? $page
                         <a href="<?php echo $base_url; ?>/about" class="nav-link <?php echo is_active('about', $current_page); ?>">About Us</a>
                     </li>
                     
-                    <!-- Services Dropdown -->
-                    <li class="nav-item">
-                        <a href="<?php echo $base_url; ?>/services" class="nav-link <?php echo is_active('services', $current_page); ?>">
-                            Services <i class="fa-solid fa-chevron-down" style="font-size: 0.75rem;"></i>
-                        </a>
-                        <div class="dropdown-menu">
+                    <!-- Services Dropdown (Desktop Hover + Mobile Interactive Accordion) -->
+                    <li class="nav-item has-dropdown">
+                        <div class="nav-link-row">
+                            <a href="<?php echo $base_url; ?>/services" class="nav-link <?php echo is_active('services', $current_page); ?>">
+                                Services <i class="fa-solid fa-chevron-down desktop-chevron"></i>
+                            </a>
+                            <button type="button" class="mobile-dropdown-toggle" id="mobileDropdownToggle" aria-label="Toggle Services Submenu">
+                                <i class="fa-solid fa-chevron-down"></i>
+                            </button>
+                        </div>
+                        <div class="dropdown-menu" id="servicesDropdownMenu">
                             <?php foreach ($services_data as $sKey => $sItem): ?>
                                 <a href="<?php echo $base_url; ?>/services/<?php echo $sKey; ?>" class="dropdown-item">
                                     <i class="fa-solid <?php echo $sItem['icon']; ?>"></i>
-                                    <div>
-                                        <strong style="display:block; color:var(--clr-brand-dark); font-size:0.9rem;"><?php echo $sItem['title']; ?></strong>
+                                    <div class="dropdown-item-text">
+                                        <strong><?php echo $sItem['title']; ?></strong>
                                     </div>
                                 </a>
                             <?php endforeach; ?>
@@ -217,14 +237,17 @@ $page_og_image = isset($page_image) ? (strpos($page_image, 'http') === 0 ? $page
                 </ul>
 
                 <!-- Header Direct Actions -->
-                <div style="display: flex; align-items: center; gap: 14px;">
-                    <a href="tel:<?php echo CONTACT_PHONE_RAW; ?>" class="nav-phone-link" style="color: var(--clr-brand-dark); font-weight: 700; font-size: 0.875rem; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;" title="Call +971-527621316 Directly">
-                        <i class="fa-solid fa-phone" style="color: var(--clr-brand-light);"></i> <span><?php echo CONTACT_PHONE; ?></span>
+                <div class="header-nav-actions">
+                    <a href="tel:<?php echo CONTACT_PHONE_RAW; ?>" class="nav-phone-link" title="Call +971-527621316 Directly">
+                        <i class="fa-solid fa-phone"></i> <span><?php echo CONTACT_PHONE; ?></span>
                     </a>
-                    <a href="<?php echo $base_url; ?>/contact" class="btn btn-primary btn-sm">
+                    <a href="<?php echo $base_url; ?>/contact" class="btn btn-primary btn-sm nav-cta-btn">
                         Get a Quote <i class="fa-solid fa-arrow-right"></i>
                     </a>
                 </div>
             </nav>
         </div>
     </header>
+
+    <!-- Mobile Drawer Backdrop Overlay -->
+    <div class="nav-backdrop" id="navBackdrop"></div>

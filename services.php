@@ -1,5 +1,5 @@
 <?php
-$page_title = "IT Services & Solutions Company Dubai UAE";
+$page_title = "Top IT Services & Software Solutions in Dubai UAE | Septix";
 $page_desc = "Explore Septix Technologies enterprise IT services in Dubai, UAE: Web Development, Custom ERPs, Mobile Apps, AI/ML, and Marketing.";
 $current_page = "services";
 require_once __DIR__ . '/includes/header.php';

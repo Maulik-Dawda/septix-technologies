@@ -67,3 +67,19 @@ CREATE TABLE IF NOT EXISTS `login_attempts` (
   `attempted_at` DATETIME DEFAULT CURRENT_TIMESTAMP,
   `success` TINYINT(1) DEFAULT 0
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+-- Table structure for `inquiries`
+-- --------------------------------------------------------
+
+CREATE TABLE IF NOT EXISTS `inquiries` (
+  `id` INT AUTO_INCREMENT PRIMARY KEY,
+  `name` VARCHAR(150) NOT NULL,
+  `email` VARCHAR(150) NOT NULL,
+  `phone` VARCHAR(50) DEFAULT NULL,
+  `company` VARCHAR(150) DEFAULT NULL,
+  `service` VARCHAR(100) NOT NULL,
+  `message` TEXT NOT NULL,
+  `status` VARCHAR(30) DEFAULT 'new',
+  `created_at` DATETIME DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

@@ -1,5 +1,5 @@
 <?php
-$page_title = "Contact Us | IT & Software Company Dubai UAE";
+$page_title = "Contact Our Dubai IT & Software Team | Septix Technologies";
 $page_desc = "Contact Septix Technologies in Dubai, UAE. Schedule a consultation for custom ERPs, mobile apps, web engineering, and AI systems.";
 $current_page = "contact";
 require_once __DIR__ . '/includes/header.php';
@@ -53,7 +53,7 @@ $selected_service = isset($_GET['service']) ? $_GET['service'] : '';
                 <div class="info-item">
                     <div class="info-icon"><i class="fa-solid fa-location-dot"></i></div>
                     <div>
-                        <strong style="display: block; color: var(--clr-brand-dark); font-size: 0.95rem;">Dubai Headquarters Address:</strong>
+                        <strong style="display: block; color: var(--clr-brand-dark); font-size: 0.95rem;">UAE Corporate Office Address:</strong>
                         <a href="<?php echo HQ_MAPS_URL; ?>" target="_blank" rel="noopener noreferrer" style="color: var(--clr-text-muted); font-size: 0.9rem; line-height: 1.5; text-decoration: none; display: inline-block;" title="Click to open Google Maps directly">
                             <?php echo HQ_ADDRESS; ?>
                             <span style="color: var(--clr-brand-light); font-weight: 700; display: block; font-size: 0.825rem; margin-top: 4px;">
@@ -81,7 +81,7 @@ $selected_service = isset($_GET['service']) ? $_GET['service'] : '';
                 <div id="formAlert" class="form-alert"></div>
 
                 <form id="septixContactForm" action="<?php echo $base_url; ?>/process-contact.php" method="POST">
-                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                    <div class="form-row-2col">
                         <div class="form-group">
                             <label class="form-label">Full Name *</label>
                             <input type="text" name="name" class="form-control" placeholder="e.g. Sarah Jenkins" required>
@@ -92,7 +92,7 @@ $selected_service = isset($_GET['service']) ? $_GET['service'] : '';
                         </div>
                     </div>
 
-                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                    <div class="form-row-2col">
                         <div class="form-group">
                             <label class="form-label">Phone Number</label>
                             <input type="tel" name="phone" class="form-control" placeholder="+1 (555) 000-0000">

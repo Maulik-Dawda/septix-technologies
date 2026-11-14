@@ -15,17 +15,69 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // 2. Mobile Menu Toggle
-    const mobileToggle = document.querySelector('.mobile-toggle');
-    const navMenu = document.querySelector('.nav-menu');
-    if (mobileToggle && navMenu) {
-        mobileToggle.addEventListener('click', () => {
-            navMenu.classList.toggle('open');
-            const icon = mobileToggle.querySelector('i');
-            if (icon) {
-                icon.classList.toggle('fa-bars');
-                icon.classList.toggle('fa-xmark');
+    // 2. Mobile Drawer & Dropdown Navigation Controls
+    const mobileToggle = document.getElementById('mobileMenuToggle');
+    const navCloseBtn = document.getElementById('navCloseBtn');
+    const navMenu = document.getElementById('navMenu');
+    const navBackdrop = document.getElementById('navBackdrop');
+    const mobileDropdownToggle = document.getElementById('mobileDropdownToggle');
+    const servicesDropdownMenu = document.getElementById('servicesDropdownMenu');
+
+    function openMobileMenu() {
+        if (navMenu) navMenu.classList.add('open');
+        if (navBackdrop) navBackdrop.classList.add('open');
+        document.body.classList.add('menu-open');
+    }
+
+    function closeMobileMenu() {
+        if (navMenu) navMenu.classList.remove('open');
+        if (navBackdrop) navBackdrop.classList.remove('open');
+        document.body.classList.remove('menu-open');
+    }
+
+    if (mobileToggle) {
+        mobileToggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (navMenu && navMenu.classList.contains('open')) {
+                closeMobileMenu();
+            } else {
+                openMobileMenu();
             }
+        });
+    }
+
+    if (navCloseBtn) {
+        navCloseBtn.addEventListener('click', closeMobileMenu);
+    }
+
+    if (navBackdrop) {
+        navBackdrop.addEventListener('click', closeMobileMenu);
+    }
+
+    // Toggle Services Submenu on Mobile
+    if (mobileDropdownToggle && servicesDropdownMenu) {
+        mobileDropdownToggle.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            servicesDropdownMenu.classList.toggle('mobile-expanded');
+            mobileDropdownToggle.classList.toggle('expanded');
+        });
+    }
+
+    // Close menu when pressing Escape key
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeMobileMenu();
+    });
+
+    // Close menu when tapping normal links inside the drawer (excluding dropdown toggler)
+    if (navMenu) {
+        const drawerLinks = navMenu.querySelectorAll('a:not(.dropdown-toggle-link)');
+        drawerLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth <= 991) {
+                    closeMobileMenu();
+                }
+            });
         });
     }
 

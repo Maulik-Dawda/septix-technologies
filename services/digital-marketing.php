@@ -1,5 +1,5 @@
 <?php
-$page_title = "Top Digital Marketing Agency in Dubai UAE";
+$page_title = "Top Digital Marketing Agency in Dubai UAE | Septix Tech";
 $page_desc = "Top digital marketing agency in Dubai, UAE: local SEO, bilingual Google Ads, conversion rate optimization, and GCC brand growth.";
 $current_page = "services";
 require_once __DIR__ . '/../includes/config.php';

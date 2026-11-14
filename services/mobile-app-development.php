@@ -1,5 +1,5 @@
 <?php
-$page_title = "Top Mobile App Development Company Dubai UAE";
+$page_title = "Top Mobile App Development Company in Dubai UAE | Septix";
 $page_desc = "Top mobile app development in Dubai, UAE: native iOS, Android, and Flutter apps with Apple Pay, Arabic UI, and top-tier security.";
 $current_page = "services";
 require_once __DIR__ . '/../includes/config.php';

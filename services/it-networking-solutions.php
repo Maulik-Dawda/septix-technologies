@@ -1,5 +1,5 @@
 <?php
-$page_title = "Enterprise IT Networking & Cloud Dubai UAE";
+$page_title = "Enterprise IT Networking & Cloud Solutions in Dubai UAE";
 $page_desc = "Enterprise IT networking in Dubai, UAE: AWS/Azure cloud migration, cybersecurity audits, SD-WAN, and 24/7 managed IT support.";
 $current_page = "services";
 require_once __DIR__ . '/../includes/config.php';
