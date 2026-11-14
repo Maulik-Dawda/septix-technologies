@@ -587,10 +587,21 @@ h1, h2, h3, h4, h5, h6 {
    MOBILE & TABLET RESPONSIVE DRAWER & DROPDOWN ACCORDION (MAX-WIDTH: 991px)
    ========================================================================== */
 @media (max-width: 991px) {
+    .site-header {
+        z-index: 10000 !important;
+    }
+
+    body.menu-open .site-header {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+    }
+
     .mobile-header-actions {
         display: flex;
         align-items: center;
         gap: 10px;
+        position: relative;
+        z-index: 1001;
     }
 
     .mobile-call-btn {
@@ -632,7 +643,7 @@ h1, h2, h3, h4, h5, h6 {
         background: rgba(38, 18, 91, 0.12);
     }
 
-    /* Mobile Backdrop Overlay */
+    /* Mobile Backdrop Overlay - Clean Dark Dimming (Zero Blur Artifacts) */
     .nav-backdrop {
         display: block;
         position: fixed;
@@ -640,10 +651,12 @@ h1, h2, h3, h4, h5, h6 {
         left: 0;
         width: 100vw;
         height: 100vh;
+        height: 100dvh;
         background: rgba(15, 23, 42, 0.65);
-        backdrop-filter: blur(4px);
-        -webkit-backdrop-filter: blur(4px);
-        z-index: 9998;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        filter: none !important;
+        z-index: 1000 !important;
         opacity: 0;
         visibility: hidden;
         pointer-events: none;
@@ -661,7 +674,7 @@ h1, h2, h3, h4, h5, h6 {
         overflow: hidden !important;
     }
 
-    /* Slide-out Mobile Drawer */
+    /* Slide-out Mobile Drawer - Crisp, 100% Unblurred Razor-Sharp Rendering */
     .nav-menu {
         position: fixed;
         top: 0;
@@ -669,17 +682,22 @@ h1, h2, h3, h4, h5, h6 {
         width: min(340px, 86vw);
         height: 100vh;
         height: 100dvh;
-        background: #ffffff;
+        background: #ffffff !important;
         padding: 24px 20px 30px;
         box-shadow: -15px 0 45px rgba(15, 23, 42, 0.25);
         transition: right 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-        z-index: 9999;
+        z-index: 100000 !important;
         display: flex;
         flex-direction: column;
         align-items: stretch;
         gap: 0;
         overflow-y: auto;
         overscroll-behavior: contain;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        filter: none !important;
+        transform: translateZ(0);
+        -webkit-transform: translateZ(0);
     }
 
     .nav-menu.open {

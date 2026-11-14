@@ -167,6 +167,9 @@ $page_og_image = isset($page_image) ? (strpos($page_image, 'http') === 0 ? $page
 
     <!-- Header & Navigation Bar -->
     <header class="site-header">
+        <!-- Mobile Drawer Backdrop Overlay -->
+        <div class="nav-backdrop" id="navBackdrop"></div>
+
         <div class="container nav-wrapper">
             <!-- Brand Logo -->
             <a href="<?php echo $base_url; ?>/index" class="brand-logo" aria-label="Septix Technologies Home">
@@ -248,6 +251,3 @@ $page_og_image = isset($page_image) ? (strpos($page_image, 'http') === 0 ? $page
             </nav>
         </div>
     </header>
-
-    <!-- Mobile Drawer Backdrop Overlay -->
-    <div class="nav-backdrop" id="navBackdrop"></div>
