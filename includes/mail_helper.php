@@ -213,7 +213,9 @@ function notify_sales_team_of_inquiry($name, $email, $phone, $company, $service,
     $fromName = defined('SALES_FROM_NAME') ? SALES_FROM_NAME : 'Septix Technologies Sales';
     
     $cleanPhone = preg_replace('/[^0-9+]/', '', $phone);
-    $whatsappUrl = !empty($cleanPhone) ? "https://wa.me/" . ltrim($cleanPhone, '+') : '';
+    $whatsappDigits = ltrim($cleanPhone, '+');
+    $whatsappUrl = !empty($whatsappDigits) ? "https://wa.me/{$whatsappDigits}" : '';
+    $receivedTime = gmdate('d M Y, h:i A', time() + 4 * 3600);
     
     $subject = "New Project Inquiry: [{$service}] - {$name}";
 
@@ -278,7 +280,7 @@ function notify_sales_team_of_inquiry($name, $email, $phone, $company, $service,
         </tr>
         <tr>
           <td class="label">Received Time:</td>
-          <td class="value">date('d M Y, h:i A') GST (Dubai UTC+4)</td>
+          <td class="value">{$receivedTime} GST (Dubai UTC+4)</td>
         </tr>
       </table>
 
@@ -287,7 +289,7 @@ function notify_sales_team_of_inquiry($name, $email, $phone, $company, $service,
 
       <div style="text-align: center; margin-top: 25px;">
         <a href="mailto:{$email}?subject=Re:%20Septix%20Technologies%20Project%20Consultation" class="btn btn-primary" style="margin-right: 8px;">Reply via Email</a>
-        <a href="https://wa.me/{$cleanPhone}" class="btn btn-whatsapp" target="_blank">Chat on WhatsApp</a>
+        <a href="{$whatsappUrl}" class="btn btn-whatsapp" target="_blank">Chat on WhatsApp</a>
       </div>
     </div>
     
