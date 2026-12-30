@@ -98,7 +98,7 @@ $base_url = get_base_url();
 
     <?php if (($current_page ?? '') !== 'contact'): ?>
     <!-- 10-Second Quick Enquiry Popup Modal -->
-    <div class="enquiry-modal-overlay" id="enquiryModalOverlay" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="enquiryModalTitle">
+    <div class="enquiry-modal-overlay" id="enquiryModalOverlay" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="enquiryModalTitle">
         <div class="enquiry-modal-card">
             <div class="enquiry-modal-header">
                 <div>
@@ -155,6 +155,6 @@ $base_url = get_base_url();
     <?php endif; ?>
 
     <!-- Main JavaScript File -->
-    <script src="<?php echo $base_url; ?>/assets/js/main.js"></script>
+    <script src="<?php echo $base_url; ?>/assets/js/main.js?v=<?php echo @filemtime(__DIR__ . '/../assets/js/main.js') ?: '1'; ?>"></script>
 </body>
 </html>

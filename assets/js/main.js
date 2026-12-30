@@ -245,7 +245,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function openEnquiryModal() {
         if (!enquiryModalOverlay) return;
-        enquiryModalOverlay.classList.add('open');
+        enquiryModalOverlay.removeAttribute('hidden');
+        requestAnimationFrame(() => {
+            enquiryModalOverlay.classList.add('open');
+        });
         enquiryModalOverlay.setAttribute('aria-hidden', 'false');
         document.body.classList.add('modal-open');
     }
@@ -255,6 +258,11 @@ document.addEventListener('DOMContentLoaded', () => {
         enquiryModalOverlay.classList.remove('open');
         enquiryModalOverlay.setAttribute('aria-hidden', 'true');
         document.body.classList.remove('modal-open');
+        setTimeout(() => {
+            if (!enquiryModalOverlay.classList.contains('open')) {
+                enquiryModalOverlay.setAttribute('hidden', '');
+            }
+        }, 320);
         try {
             sessionStorage.setItem(POPUP_STORAGE_KEY, '1');
         } catch (e) {}
