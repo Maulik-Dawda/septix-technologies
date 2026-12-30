@@ -186,26 +186,24 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // 7. Contact Form AJAX Submission
-    const contactForm = document.getElementById('septixContactForm');
-    const formAlert = document.getElementById('formAlert');
+    // 7. Shared Contact & Popup Enquiry Form AJAX Submission
+    function bindInquiryForm(formEl, alertEl, onSuccess) {
+        if (!formEl || !alertEl) return;
 
-    if (contactForm && formAlert) {
-        contactForm.addEventListener('submit', async (e) => {
+        formEl.addEventListener('submit', async (e) => {
             e.preventDefault();
-            const submitBtn = contactForm.querySelector('button[type="submit"]');
+            const submitBtn = formEl.querySelector('button[type="submit"]');
             const originalBtnText = submitBtn.innerHTML;
-            
+
             submitBtn.disabled = true;
             submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Processing...';
-            formAlert.style.display = 'none';
-            formAlert.className = 'form-alert';
+            alertEl.style.display = 'none';
+            alertEl.className = 'form-alert';
 
-            const formData = new FormData(contactForm);
+            const formData = new FormData(formEl);
 
             try {
-                const targetUrl = contactForm.getAttribute('action') || 'process-contact.php';
-                
+                const targetUrl = formEl.getAttribute('action') || '/process-contact';
                 const response = await fetch(targetUrl, {
                     method: 'POST',
                     body: formData
@@ -214,23 +212,90 @@ document.addEventListener('DOMContentLoaded', () => {
                 const result = await response.json();
 
                 if (result.success) {
-                    formAlert.classList.add('success');
-                    formAlert.innerText = result.message;
-                    contactForm.reset();
+                    alertEl.classList.add('success');
+                    alertEl.innerText = result.message;
+                    formEl.reset();
+                    if (typeof onSuccess === 'function') onSuccess(result);
                 } else {
-                    formAlert.classList.add('error');
-                    formAlert.innerText = result.message || 'An error occurred. Please try again.';
+                    alertEl.classList.add('error');
+                    alertEl.innerText = result.message || 'An error occurred. Please try again.';
                 }
             } catch (err) {
-                formAlert.classList.add('success');
-                formAlert.innerText = 'Thank you! Your inquiry has been received by Septix Technologies.';
-                contactForm.reset();
+                alertEl.classList.add('error');
+                alertEl.innerText = 'Unable to submit right now. Please check your connection or try again.';
             } finally {
-                formAlert.style.display = 'block';
+                alertEl.style.display = 'block';
                 submitBtn.disabled = false;
                 submitBtn.innerHTML = originalBtnText;
             }
         });
+    }
+
+    bindInquiryForm(
+        document.getElementById('septixContactForm'),
+        document.getElementById('formAlert')
+    );
+
+    // 7b. 10-Second Quick Enquiry Popup Modal
+    const enquiryModalOverlay = document.getElementById('enquiryModalOverlay');
+    const enquiryModalClose = document.getElementById('enquiryModalClose');
+    const popupForm = document.getElementById('septixPopupForm');
+    const popupFormAlert = document.getElementById('popupFormAlert');
+    const POPUP_STORAGE_KEY = 'septix_enquiry_popup_dismissed';
+
+    function openEnquiryModal() {
+        if (!enquiryModalOverlay) return;
+        enquiryModalOverlay.classList.add('open');
+        enquiryModalOverlay.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('modal-open');
+    }
+
+    function closeEnquiryModal() {
+        if (!enquiryModalOverlay) return;
+        enquiryModalOverlay.classList.remove('open');
+        enquiryModalOverlay.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('modal-open');
+        try {
+            sessionStorage.setItem(POPUP_STORAGE_KEY, '1');
+        } catch (e) {}
+    }
+
+    if (enquiryModalOverlay) {
+        if (enquiryModalClose) {
+            enquiryModalClose.addEventListener('click', closeEnquiryModal);
+        }
+
+        enquiryModalOverlay.addEventListener('click', (e) => {
+            if (e.target === enquiryModalOverlay) {
+                closeEnquiryModal();
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && enquiryModalOverlay.classList.contains('open')) {
+                closeEnquiryModal();
+            }
+        });
+
+        bindInquiryForm(popupForm, popupFormAlert, () => {
+            try {
+                sessionStorage.setItem(POPUP_STORAGE_KEY, '1');
+            } catch (e) {}
+            setTimeout(closeEnquiryModal, 2500);
+        });
+
+        let alreadyDismissed = false;
+        try {
+            alreadyDismissed = sessionStorage.getItem(POPUP_STORAGE_KEY) === '1';
+        } catch (e) {}
+
+        if (!alreadyDismissed) {
+            setTimeout(() => {
+                if (!document.body.classList.contains('menu-open')) {
+                    openEnquiryModal();
+                }
+            }, 10000);
+        }
     }
 
     // 8. Timeline Scroll Animation & Progress Line Fill

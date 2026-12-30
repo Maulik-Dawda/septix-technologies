@@ -96,6 +96,64 @@ $base_url = get_base_url();
         <i class="fa-brands fa-whatsapp"></i>
     </a>
 
+    <?php if (($current_page ?? '') !== 'contact'): ?>
+    <!-- 10-Second Quick Enquiry Popup Modal -->
+    <div class="enquiry-modal-overlay" id="enquiryModalOverlay" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="enquiryModalTitle">
+        <div class="enquiry-modal-card">
+            <div class="enquiry-modal-header">
+                <div>
+                    <span class="enquiry-modal-badge"><i class="fa-solid fa-bolt"></i> Free UAE Consultation</span>
+                    <h3 id="enquiryModalTitle">Request a Quick Project Quote</h3>
+                </div>
+                <button type="button" class="enquiry-modal-close" id="enquiryModalClose" aria-label="Close enquiry popup">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="enquiry-modal-body">
+                <p class="enquiry-modal-subtitle">Share your requirement and our Dubai team will respond within 2 hours.</p>
+                <div id="popupFormAlert" class="form-alert"></div>
+                <form id="septixPopupForm" action="<?php echo $base_url; ?>/process-contact" method="POST">
+                    <div class="form-row-2col">
+                        <div class="form-group">
+                            <label class="form-label" for="popupName">Full Name *</label>
+                            <input type="text" id="popupName" name="name" class="form-control" placeholder="Your full name" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="popupEmail">Email Address *</label>
+                            <input type="email" id="popupEmail" name="email" class="form-control" placeholder="name@company.com" required>
+                        </div>
+                    </div>
+                    <div class="form-row-2col">
+                        <div class="form-group">
+                            <label class="form-label" for="popupPhone">Phone / WhatsApp</label>
+                            <input type="tel" id="popupPhone" name="phone" class="form-control" placeholder="+971 50 000 0000">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="popupService">Service Required *</label>
+                            <select id="popupService" name="service" class="form-control" required>
+                                <option value="">-- Select Service --</option>
+                                <option value="website-development">Website Development</option>
+                                <option value="mobile-app-development">Mobile Application Development</option>
+                                <option value="custom-erp-software">Custom ERP Software</option>
+                                <option value="digital-marketing">Digital Marketing</option>
+                                <option value="ai-ml-solutions">AI / ML Solutions</option>
+                                <option value="it-networking-solutions">IT Networking Solutions</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="popupMessage">Project Requirement *</label>
+                        <textarea id="popupMessage" name="message" class="form-control enquiry-modal-textarea" rows="2" placeholder="Briefly describe what you need..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary enquiry-modal-submit">
+                        Get Free Quote <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <?php endif; ?>
+
     <!-- Main JavaScript File -->
     <script src="<?php echo $base_url; ?>/assets/js/main.js"></script>
 </body>
