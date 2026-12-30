@@ -80,7 +80,7 @@ $selected_service = isset($_GET['service']) ? $_GET['service'] : '';
 
                 <div id="formAlert" class="form-alert"></div>
 
-                <form id="septixContactForm" action="<?php echo $base_url; ?>/process-contact.php" method="POST">
+                <form id="septixContactForm" action="<?php echo $base_url; ?>/process-contact" method="POST">
                     <div class="form-row-2col">
                         <div class="form-group">
                             <label class="form-label">Full Name *</label>
