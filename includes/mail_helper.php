@@ -122,15 +122,30 @@ function send_via_direct_smtp($host, $port, $username, $password, $fromEmail, $f
         return false;
     }
 
-    // MAIL FROM & RCPT TO
+    // MAIL FROM & RCPT TO (supports comma-separated multiple recipients)
     $mailFrom = $send("MAIL FROM: <{$fromEmail}>");
     if (substr($mailFrom, 0, 3) !== '250') {
         fclose($socket);
         return false;
     }
 
-    $rcptTo = $send("RCPT TO: <{$to}>");
-    if (substr($rcptTo, 0, 3) !== '250') {
+    $recipients = array_filter(array_map('trim', explode(',', $to)));
+    if (empty($recipients)) {
+        fclose($socket);
+        return false;
+    }
+
+    $acceptedCount = 0;
+    foreach ($recipients as $rcpt) {
+        $rcptTo = $send("RCPT TO: <{$rcpt}>");
+        if (substr($rcptTo, 0, 3) === '250' || substr($rcptTo, 0, 3) === '251') {
+            $acceptedCount++;
+        } else {
+            log_mail_event("SMTP RCPT Rejected ({$rcpt}): {$rcptTo}");
+        }
+    }
+
+    if ($acceptedCount === 0) {
         fclose($socket);
         return false;
     }
@@ -146,10 +161,11 @@ function send_via_direct_smtp($host, $port, $username, $password, $fromEmail, $f
     $boundary = "----=_Part_" . md5(uniqid(time()));
     $encodedSubject = "=?UTF-8?B?" . base64_encode($subject) . "?=";
     $encodedFromName = "=?UTF-8?B?" . base64_encode($fromName) . "?=";
+    $toHeader = implode(', ', array_map(function($r) { return "<{$r}>"; }, $recipients));
 
     $headers = [
         "From: {$encodedFromName} <{$fromEmail}>",
-        "To: <{$to}>",
+        "To: {$toHeader}",
         "Subject: {$encodedSubject}",
         "Date: " . date('r'),
         "MIME-Version: 1.0",
